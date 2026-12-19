@@ -61,7 +61,7 @@ pháp. Gõ tiếng Việt bằng bộ gõ của macOS (Telex, VNI) như trong m�
 ### Lưu và xung đột
 
 - **Lưu** (Save, ⌘S). Tab và file trong cây có chấm đỏ khi còn thay đổi chưa lưu.
-- **Tự động lưu** bật trong Cài đặt: lưu sau 1 giây ngừng gõ, hoặc khi chuyển sang cửa sổ khác.
+- **Tự động lưu** bật sẵn: lưu sau 1 giây ngừng gõ, nên thay đổi được đồng bộ mà không cần Ctrl+S. Trong Cài đặt có thể đổi sang lưu khi chuyển sang cửa sổ khác, hoặc tắt.
 - Khi file đang mở được sửa bằng chương trình khác: nếu anh chị chưa sửa gì, app tự cập nhật nội dung mới. Nếu đang có
   thay đổi chưa lưu, app hiện thanh vàng với ba lựa chọn: **So sánh**, **Tải bản trên đĩa** (có Hoàn tác) hoặc **Giữ bản
   của tôi**. App không bao giờ ghi đè file đã đổi trên đĩa mà không hỏi.
