@@ -188,7 +188,7 @@ Bấm ⚙ ở chân thanh bên hoặc **⋯ → Cài đặt** (Settings, Ctrl+,)
 |:----|:----|
 | Chung (General) | Ngôn ngữ (Tiếng Việt, English, 简体中文, 日本語, 한국어 hoặc Theo hệ thống); Tự động lưu (Tắt / Sau 1 giây / Khi rời cửa sổ); Mở lại các tab khi khởi động; Tự động kiểm tra bản cập nhật; Gửi báo cáo lỗi (xem dưới). |
 | Trình soạn thảo (Editor) | Cỡ chữ; số dòng; ngắt dòng mềm; kiểm tra chính tả; tự đóng ngoặc và dấu nháy. |
-| Giao diện (Appearance) | Sáng, Tối hoặc Theo hệ thống; kiểu hiển thị Markdown (chữ, độ rộng dòng, font code), tô màu theo section, độ rộng nội dung (Hẹp / Vừa / Rộng); bản xem trước theo đúng kiểu của khung đọc. |
+| Giao diện (Appearance) | Sáng, Tối hoặc Theo hệ thống; kiểu hiển thị Markdown (chữ, độ rộng dòng, font code), tô màu theo section, xuống dòng như khi gõ (tắt sẵn: các dòng liền nhau nối thành một đoạn như GitHub), độ rộng nội dung (Hẹp / Vừa / Rộng); bản xem trước theo đúng kiểu của khung đọc. |
 | Phím tắt (Shortcuts) | Bảng phím tắt; mở nhanh bằng Ctrl+/. |
 | Kết nối (Connections) | Trợ lý AI: chia sẻ thư mục đang mở với trợ lý AI qua MCP; Ứng dụng trợ lý: kết nối Claude Desktop, Cursor, VS Code, lệnh cho Claude Code. Xem [Trợ lý AI (MCP)](#trợ-lý-ai-mcp). |
 
