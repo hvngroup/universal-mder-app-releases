@@ -257,6 +257,7 @@ phát hành:
 - **Bản cài đặt:** bấm **Cài đặt và khởi động lại** (Install and Relaunch). App tải bộ cài mới, kiểm chữ ký số, cài rồi tự
   mở lại. Bản cập nhật chỉ được cài khi chữ ký khớp với khoá của HVN GROUP.
 - **Bản portable:** không tự cập nhật. Bấm **Mở trang tải về**, tải file `portable.zip` mới và giải nén thay bản cũ.
+- **Bản MSI (do bộ phận IT cài):** không tự cập nhật; bộ phận IT của công ty đẩy bản mới.
 - **AppImage (Linux):** bấm **Cài đặt và khởi động lại**. App tải AppImage mới, kiểm chữ ký số, ghi đè file AppImage đang
   dùng rồi tự mở lại. Thư mục chứa file AppImage phải cho phép ghi. Bản AppImage đã giải nén (`--appimage-extract`) không
   tự cập nhật.
@@ -279,6 +280,7 @@ Nếu menu ⋯ không có mục Kiểm tra cập nhật, bản này chưa bật 
 | Không thấy một file trong cây | File ẩn, file trong `node_modules` hoặc `target` không được liệt kê; workspace quá 20.000 file Markdown thì phần dư bị bỏ qua. |
 | Không gán hoặc đổi tên được category của một file | Front matter của file có YAML app không tự sửa; mở file ở chế độ Sửa và sửa dòng `categories:` bằng tay. Nếu báo không ghi được file, kiểm tra thư mục có đang chỉ đọc không. |
 | Ảnh không hiển thị | Kiểm tra đường dẫn ảnh tương đối so với thư mục chứa file `.md`. |
+| Một mục trong Cài đặt bị mờ, ghi **Do tổ chức quản lý** | Bộ phận IT của công ty đã khoá mục đó trên máy này. Cần thay đổi thì liên hệ bộ phận IT. |
 | Báo không kiểm tra được bản cập nhật | Kiểm tra kết nối mạng hoặc proxy công ty (app cần truy cập `github.com`), rồi thử lại. |
 
 ### Hỗ trợ
@@ -395,8 +397,8 @@ list, insert table, insert code block, and **Syntax guide** (the book icon) with
 ### Save and conflicts
 
 - **Save** (Ctrl+S). Tabs and files in the tree show a red dot while they have unsaved changes.
-- **Save automatically** is turned on in Settings: it saves 1 second after you stop typing, or when you switch to another
-  window.
+- **Save automatically** is on by default: it saves 1 second after you stop typing, so changes sync without Ctrl+S. In
+  Settings you can switch it to save when you leave the window, or turn it off.
 - When the open file is changed by another program: if you have not edited anything, the app updates to the new content
   by itself. If you have unsaved changes, the app shows a yellow bar **This file changed on disk while you were editing
   it.** with three choices: **Compare** (see the line-by-line differences), **Use the disk version** (discard your
@@ -488,8 +490,8 @@ Click ⚙ in the sidebar footer or **⋯ → Settings** (Ctrl+,). Changes apply 
 |:----|:---------|
 | General | Language (Tiếng Việt, English, 简体中文, 日本語, 한국어 or Follow System); Save automatically (Off / After 1 second / When leaving the window); Reopen tabs at start; Automatically check for updates; Send error reports (see below). |
 | Editor | Text size; Line numbers; Soft wrap; Check spelling; Close brackets and quotes. |
-| Appearance | Light, Dark or System; Colour by section; Content width (Narrow / Medium / Wide). |
-| Shortcuts | The shortcut table. |
+| Appearance | Light, Dark or System; Markdown style (typeface, line width, code font), Colour by section, Line breaks as typed (off by default: lines next to each other join into one paragraph, as on GitHub), Content width (Narrow / Medium / Wide); the preview uses the same style as the reading pane. |
+| Shortcuts | The shortcut table; open it quickly with Ctrl+/. |
 | Connections | AI assistants: share the open folder with AI assistants through MCP; Assistant apps: connect Claude Desktop, Cursor, VS Code, and the command for Claude Code. See [AI assistants (MCP)](#ai-assistants-mcp). |
 
 #### Error reports
@@ -533,6 +535,7 @@ Cursor `~/.cursor/mcp.json`, VS Code `~/.config/Code/User/mcp.json`. On Windows:
 | Action | Shortcut |
 |:-------|:--------:|
 | Open folder | Ctrl+O |
+| New document | Ctrl+N |
 | Search the workspace | Ctrl+K |
 | Find in the document | Ctrl+F |
 | Next / previous match | F3 or Enter / Shift+F3 or Shift+Enter |
@@ -546,6 +549,7 @@ Cursor `~/.cursor/mcp.json`, VS Code `~/.config/Code/User/mcp.json`. On Windows:
 | Export as PDF (A4) | Ctrl+Shift+E |
 | Print | Ctrl+P |
 | Open Settings | Ctrl+, |
+| Keyboard shortcuts | Ctrl+/ |
 | Open this guide | F1 |
 | Close a dialog | Esc |
 
@@ -558,6 +562,7 @@ number and the release notes:
   signature, installs, and reopens by itself. An update is installed only when its signature matches the HVN GROUP key.
 - **Portable version:** does not update itself. Click **Open Download Page**, download the new `portable.zip` file and
   unzip it over the old copy.
+- **MSI version (installed by your IT team):** does not update itself; your IT team pushes new versions.
 - **AppImage (Linux):** click **Install and Relaunch**. The app downloads the new AppImage, checks the digital signature,
   overwrites the AppImage file in use and reopens by itself. The folder that holds the AppImage file must be writable. An
   extracted AppImage (`--appimage-extract`) does not update itself.
@@ -583,6 +588,7 @@ by hand from the Releases page.
 | A file is missing from the tree | Hidden files and files in `node_modules` or `target` are not listed; in a workspace with more than 20,000 Markdown files, the excess is skipped. |
 | Cannot assign or rename a category of a file | The file's front matter has YAML the app does not edit by itself; open the file in Edit mode and fix the `categories:` line by hand. If it reports that it cannot write the file, check whether the folder is read-only. |
 | An image does not show | Check that the image path is relative to the folder that contains the `.md` file. |
+| An item in Settings is dimmed and says **Managed by your organization** | Your company's IT team locked it on this computer. Ask them if you need it changed. |
 | The app reports it cannot check for updates | Check your network connection or company proxy (the app needs access to `github.com`), then try again. |
 
 ### Support

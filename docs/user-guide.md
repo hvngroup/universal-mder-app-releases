@@ -253,8 +253,8 @@ Type Vietnamese with the macOS input methods (Telex, VNI) as in any other app.
 ### Save and conflicts
 
 - **Save** (⌘S). Tabs and files in the tree show a red dot while they have unsaved changes.
-- **Save automatically** is turned on in Settings: it saves 1 second after you stop typing, or when you switch to another
-  window.
+- **Save automatically** is on by default: it saves 1 second after you stop typing, so changes sync without ⌘S. In
+  Settings you can switch it to save when you leave the window, or turn it off.
 - When the open file is changed by another program: if you have not edited anything, the app updates to the new content
   by itself. If you have unsaved changes, the app shows a yellow bar with three choices: **Compare**, **Use the disk
   version** (with Undo) or **Keep mine**. The app never overwrites a file that changed on disk without asking.
@@ -326,8 +326,8 @@ Open with **MDER → Settings…** (⌘,) or the ⚙ button in the sidebar foote
 |:----|:---------|
 | General | Language (Tiếng Việt, English, 简体中文, 日本語, 한국어 or Follow System); Save automatically; Reopen tabs at start; Automatically check for updates; Send error reports (see below). |
 | Editor | Text size; Line numbers; Soft wrap; Check spelling; Close brackets and quotes. |
-| Appearance | Light, Dark or System; Colour by section; Content width. |
-| Shortcuts | The shortcut table. |
+| Appearance | Light, Dark or System; Markdown style (typeface, line width, code font), Colour by section, Line breaks as typed (off by default: lines next to each other join into one paragraph, as on GitHub), Content width; the preview uses the same style as the reading pane. |
+| Shortcuts | The shortcut table; open it quickly with ⌘/. |
 
 A language change applies to the window immediately; the macOS menu bar changes after you quit the app completely (⌘Q) and
 open it again.
@@ -361,6 +361,7 @@ off stops sending immediately. Details are in the [privacy policy](https://mder.
 | Bulleted, numbered, task list | ⇧⌘8, ⇧⌘7, ⇧⌘9 |
 | Export as PDF (A4) / Print | ⇧⌘E / ⌘P |
 | Open Settings | ⌘, |
+| Keyboard shortcuts | ⌘/ |
 | Open this guide | ⌘? |
 | Close a dialog | Esc |
 
