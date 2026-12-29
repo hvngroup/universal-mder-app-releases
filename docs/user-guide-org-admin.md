@@ -119,6 +119,10 @@ Cũng ở **Cài đặt → Tổ chức**, khi anh chị chưa chỉnh gì thì 
 | **Cho phép thành viên kết nối GitHub riêng** | bật (mặc định) hoặc tắt | Tắt thì thành viên không kết nối được tài khoản GitHub riêng; kết nối đang có bị ngắt |
 | **Giới hạn theo tài khoản GitHub** | tắt (mặc định), hoặc danh sách (tối đa 50) | App chỉ hiện repo riêng tư của các tài khoản trong danh sách. Repo công khai mở bằng đường link không bị giới hạn |
 | **Trợ lý AI (MCP từ xa)** | **Đọc và ghi** (mặc định), **Chỉ đọc**, **Tắt** | Có hiệu lực ở lời gọi kế tiếp; "đọc và ghi" nghĩa là mỗi người tự chọn cho từng trợ lý |
+| **Thời hạn quyền** | 7, 30, 60, 90 (mặc định), 180 hoặc 365 ngày | Hết hạn thì trợ lý xin lại qua màn Cho phép. Rút ngắn thì trợ lý đang nối hết hạn sớm hơn, trợ lý đã quá hạn mới bị ngắt ngay; tăng lại chỉ áp dụng cho quyền mới |
+
+Mục **Trợ lý của thành viên** liệt kê ai đang cho phép trợ lý nào. Bấm **Thu hồi** để ngắt một trợ lý ngay; người đó vẫn cho phép
+lại được, muốn chặn hẳn thì chọn **Tắt**. Anh chị không thấy tài liệu trợ lý đọc.
 
 Trợ lý AI chạy trên máy và việc đọc GitHub trên máy được khoá bằng [chính sách máy](user-guide-it-admin.md).
 
@@ -245,6 +249,10 @@ Also in **Settings → Organization**. Until you change them, everything is allo
 | **Let members connect their own GitHub** | on (default) or off | When off, members cannot connect their own GitHub account; existing connections are dropped |
 | **Limit to GitHub accounts** | off (default), or a list (up to 50) | The app shows private repositories of those accounts only. Public repositories opened by link are not limited |
 | **AI assistants (remote MCP)** | **Read and write** (default), **Read only**, **Off** | Applies on the next call; "read and write" means each person chooses per assistant |
+| **Access lasts** | 7, 30, 60, 90 (default), 180 or 365 days | After that the assistant asks again through the Allow screen. Shortening it makes connected assistants expire sooner and cuts off those already past it; raising it again only applies to new access |
+
+**Members’ assistants** lists who allows which assistant. Choose **Revoke** to cut one off at once; the member can allow it again, so
+choose **Off** to block assistants for good. You do not see the documents an assistant reads.
 
 AI assistants on the computer and GitHub on the computer are locked with [device policy](user-guide-it-admin.md).
 
