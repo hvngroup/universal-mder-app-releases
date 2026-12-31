@@ -2,8 +2,13 @@
 
 [Tiếng Việt](#tiếng-việt) · [English](#english)
 
-Mục `[CẦN KIỂM]` là tên menu hoặc nút trên trang quản trị của Microsoft, Jamf, Kandji mà tài liệu này chưa đối chiếu với giao
-diện hiện tại của họ. Nếu tên khác, anh chị tìm mục có cùng ý nghĩa.
+Tên menu của Microsoft Intune lấy theo tài liệu Microsoft Learn, đối chiếu ngày 29/12/2026: [app MSI](https://learn.microsoft.com/en-us/intune/app-management/deployment/add-lob-windows),
+[app PKG](https://learn.microsoft.com/en-us/intune/app-management/deployment/add-unmanaged-pkg-macos),
+[mẫu ADMX](https://learn.microsoft.com/en-us/intune/device-configuration/settings-catalog/import-custom-admx-templates). HVN GROUP chưa chạy thử các bước này trên Intune.
+Nếu tên khác, anh chị tìm mục có cùng ý nghĩa.
+
+Intune menu names follow the Microsoft Learn pages above, checked on 29 December 2026. HVN GROUP has not run these steps in Intune yet. If a name
+differs, look for the item with the same meaning.
 
 ## Tiếng Việt
 
@@ -17,7 +22,7 @@ Tại trang [Releases](https://github.com/hvngroup/universal-mder-app-releases/r
 | File | Dùng cho |
 |:-----|:---------|
 | `MDER-windows-x64.msi` | Intune, Group Policy, `msiexec`. Cài cho mọi người dùng của máy, vào `C:\Program Files\MDER` |
-| `MDER-macOS.pkg` | Jamf, Kandji, Intune, `installer`. Ký Developer ID, đã notarize. Mac chip Apple, macOS 13 trở lên |
+| `MDER-macOS.pkg` | Jamf, Kandji, Intune, `installer`. Ký Developer ID, đã notarize. Mac chip Apple, macOS 13 trở lên. **Chưa có trong các bản đã phát hành**; trước mắt dùng file DMG |
 | `MDER-linux-amd64.deb` | Ansible, Puppet, `apt`. Ubuntu, Debian |
 | `MDER-policy-templates.zip` | Mẫu chính sách: ADMX và ADML, `.mobileconfig`, `policy.json` |
 
@@ -47,8 +52,14 @@ chính người dùng:
 Gỡ app không xoá tài liệu của người dùng. Nếu cài MSI bằng tay khi bản cũ còn đó, bộ cài có thể chọn lại thư mục của bản cũ thay vì
 `Program Files`.
 
-**Qua Intune.** Thêm app loại **Line-of-business app** `[CẦN KIỂM]`, chọn file MSI, gán cho nhóm máy. Có thể gói thành `.intunewin` nếu công ty
-quen dùng loại Win32.
+**Qua Intune.** Vào **Apps → All Apps → Create**, chọn nền tảng **Windows** và loại **Line-of-business app**, rồi chọn file MSI.
+
+- **Ignore app version:** để **No**, vì bản MSI không tự cập nhật.
+- **Command-line arguments:** để trống. Intune tự thêm `msiexec` và `/i`.
+- **Assignments:** thêm nhóm máy vào **Required**.
+- Lên bản mới: mở app trong Intune, **Properties → Edit** cạnh **App information**, thay file ở **Select file to update**.
+
+Có thể gói thành `.intunewin` nếu công ty quen dùng loại Win32. Microsoft khuyên không trộn hai loại này khi dùng Windows Autopilot.
 
 **Qua Group Policy.** Đặt MSI trên thư mục chia sẻ mà tài khoản máy đọc được, rồi thêm ở **Computer Configuration → Policies →
 Software Settings → Software installation**, kiểu **Assigned**. App được cài ở lần khởi động kế tiếp.
@@ -57,9 +68,13 @@ Software Settings → Software installation**, kiểu **Assigned**. App được
 
 **Qua Intune**
 
-1. Vào **Devices → Configuration → Import ADMX** `[CẦN KIỂM]`, tải lên `windows\MDER.admx` cùng `windows\en-US\MDER.adml`. Intune chỉ nhận
-   một file ADML tiếng Anh (en-US) cho mỗi ADMX.
-2. Tạo profile từ mẫu ADMX vừa nhập, đặt các mục trong nhóm **MDER**, gán cho nhóm máy.
+1. Vào **Devices → Manage devices → Configuration**, thẻ **Import ADMX**, bấm **Import**. Tải lên `windows\MDER.admx` cùng
+   `windows\en-US\MDER.adml`. Intune chỉ nhận một file ADML tiếng Anh (en-US) cho mỗi ADMX. Mẫu của MDER không cần tải thêm `windows.admx`.
+2. Vẫn ở **Configuration**, chọn **Create → New policy**, nền tảng **Windows 10 and later**, loại **Templates → Imported Administrative
+   templates (Preview)**.
+3. Đặt các mục trong nhóm **MDER**, gán cho nhóm máy.
+
+Muốn thay mẫu bằng bản mới hơn thì xoá profile và mẫu cũ trước, vì Intune từ chối hai mẫu trùng namespace.
 
 **Qua Group Policy.** Chép `MDER.admx` cùng hai thư mục `en-US`, `vi-VN` vào `C:\Windows\PolicyDefinitions`, hoặc vào Central Store của tên miền.
 Các mục nằm ở **Computer Configuration → Administrative Templates → MDER**.
@@ -84,7 +99,8 @@ sudo installer -pkg MDER-macOS.pkg -target /
 - App nằm ở `/Applications/MDER.app`. Mac đang có bản mới hơn thì bộ cài giữ bản đó.
 - App vẫn tự cập nhật như bản DMG, trừ khi anh chị đặt `DisableUpdates`. Người dùng không có quyền quản trị sẽ bị hỏi mật khẩu quản trị khi cập nhật,
   nên với các máy này anh chị nên đặt `DisableUpdates` và tự đẩy bản mới.
-- Jamf, Kandji: tải PKG lên như một gói cài thông thường. Intune: thêm app loại **macOS app (PKG)** `[CẦN KIỂM]`.
+- Jamf, Kandji: tải PKG lên như một gói cài thông thường. Intune: **Apps → All Apps → Create**, nền tảng **macOS**, loại **macOS app (PKG)**. Ở
+  **Detection rules**, danh sách **Included apps** chỉ để `vn.hvn.markdownviewer`; đặt **Ignore app version** là **Yes** nếu để app tự cập nhật.
 
 Chính sách nằm trong configuration profile, domain `vn.hvn.markdownviewer`. Sửa mẫu `macos/MDER.mobileconfig`:
 
@@ -150,7 +166,7 @@ From the [Releases](https://github.com/hvngroup/universal-mder-app-releases/rele
 | File | Use with |
 |:-----|:---------|
 | `MDER-windows-x64.msi` | Intune, Group Policy, `msiexec`. Installs for every user of the computer, in `C:\Program Files\MDER` |
-| `MDER-macOS.pkg` | Jamf, Kandji, Intune, `installer`. Signed with a Developer ID and notarized. Apple silicon, macOS 13 or later |
+| `MDER-macOS.pkg` | Jamf, Kandji, Intune, `installer`. Signed with a Developer ID and notarized. Apple silicon, macOS 13 or later. **Not in the published releases yet**; use the DMG for now |
 | `MDER-linux-amd64.deb` | Ansible, Puppet, `apt`. Ubuntu, Debian |
 | `MDER-policy-templates.zip` | Policy templates: ADMX and ADML, `.mobileconfig`, `policy.json` |
 
@@ -180,8 +196,14 @@ that person's session:
 Removing the app does not delete anyone's documents. If you install the MSI by hand while the old copy is still there, the installer may reuse the old
 copy's folder instead of `Program Files`.
 
-**With Intune.** Add a **Line-of-business app** `[CẦN KIỂM]`, choose the MSI and assign it to a device group. You can also wrap it as `.intunewin` if
-your company uses Win32 apps.
+**With Intune.** Open **Apps → All Apps → Create**, choose the platform **Windows** and the type **Line-of-business app**, then the MSI.
+
+- **Ignore app version:** **No**, because the MSI copy does not update itself.
+- **Command-line arguments:** leave empty. Intune adds `msiexec` and `/i`.
+- **Assignments:** add the device group under **Required**.
+- For a new version, open the app in Intune, **Properties → Edit** next to **App information**, and replace the file under **Select file to update**.
+
+You can also wrap it as `.intunewin` if your company uses Win32 apps. Microsoft advises against mixing the two types with Windows Autopilot.
 
 **With Group Policy.** Put the MSI on a share that computer accounts can read, then add it under **Computer Configuration → Policies → Software
 Settings → Software installation** as **Assigned**. It is installed at the next start.
@@ -190,9 +212,13 @@ Settings → Software installation** as **Assigned**. It is installed at the nex
 
 **With Intune**
 
-1. Open **Devices → Configuration → Import ADMX** `[CẦN KIỂM]` and upload `windows\MDER.admx` with `windows\en-US\MDER.adml`. Intune takes one ADML per
-   ADMX, in English (en-US) only.
-2. Create a profile from the imported template, set the items under **MDER** and assign it to a device group.
+1. Open **Devices → Manage devices → Configuration**, the **Import ADMX** tab, and choose **Import**. Upload `windows\MDER.admx` with
+   `windows\en-US\MDER.adml`. Intune takes one ADML per ADMX, in English (en-US) only. The MDER template does not need `windows.admx`.
+2. Still under **Configuration**, choose **Create → New policy**, the platform **Windows 10 and later** and the type **Templates → Imported
+   Administrative templates (Preview)**.
+3. Set the items under **MDER** and assign the profile to a device group.
+
+To replace the template with a newer one, delete the profile and the old template first: Intune refuses two templates with the same namespace.
 
 **With Group Policy.** Copy `MDER.admx` and the `en-US` and `vi-VN` folders to `C:\Windows\PolicyDefinitions` or to your domain's Central Store. The
 settings are under **Computer Configuration → Administrative Templates → MDER**.
@@ -217,7 +243,8 @@ sudo installer -pkg MDER-macOS.pkg -target /
 - The app goes to `/Applications/MDER.app`. If the Mac already has a newer version, the installer keeps it.
 - The app still updates itself like the DMG version unless you set `DisableUpdates`. People without administrator rights are asked for an administrator
   password when it updates, so on those Macs set `DisableUpdates` and push new versions yourself.
-- Jamf, Kandji: upload the PKG like any other package. Intune: add a **macOS app (PKG)** `[CẦN KIỂM]`.
+- Jamf, Kandji: upload the PKG like any other package. Intune: **Apps → All Apps → Create**, the platform **macOS**, the type **macOS app (PKG)**. Under
+  **Detection rules**, keep only `vn.hvn.markdownviewer` in **Included apps**; set **Ignore app version** to **Yes** if the app updates itself.
 
 Policies come from a configuration profile for the domain `vn.hvn.markdownviewer`. Edit the template `macos/MDER.mobileconfig`:
 

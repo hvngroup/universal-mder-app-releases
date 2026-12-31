@@ -2,9 +2,13 @@
 
 [Tiếng Việt](#tiếng-việt) · [English](#english)
 
-Mục `[CẦN KIỂM]` là tên menu hoặc nút trên trang quản trị của nhà cung cấp (Google, Microsoft, Okta...) mà tài liệu này chưa
-đối chiếu với giao diện hiện tại của họ. Hướng dẫn nêu giá trị cần nhập và nơi nhập; nếu tên menu khác, anh chị tìm mục có
-cùng ý nghĩa.
+Tên menu trên trang quản trị của nhà cung cấp lấy theo tài liệu của [Google](https://knowledge.workspace.google.com/admin/apps/set-up-your-own-custom-saml-app),
+Microsoft ([đồng ý của người dùng](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/configure-user-consent),
+[đồng ý của quản trị](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/grant-admin-consent)) và Okta
+([OIDC](https://developer.okta.com/docs/guides/create-an-app-integration/openidconnect/main/),
+[issuer](https://developer.okta.com/docs/concepts/auth-servers/),
+[SAML](https://help.okta.com/en-us/content/topics/apps/apps_app_integration_wizard_saml.htm)), đối chiếu ngày 29/12/2026.
+Nếu tên khác, anh chị tìm mục có cùng ý nghĩa.
 
 ## Tiếng Việt
 
@@ -34,7 +38,7 @@ Mục SSO chia ba bước, bước sau mở khi bước trước xong.
 1. Nhập tên miền email của công ty, ví dụ `congty.vn`, bấm **Thêm tên miền**. Nhập đúng tên miền người dùng dùng trong email;
    MDER kiểm tra theo tên miền chính xác, không gồm tên miền con. Thêm được tối đa 10 tên miền.
 2. MDER hiện một bản ghi **TXT** dạng `mder-verify=...`. Dùng nút sao chép, rồi tạo bản ghi TXT có giá trị đó ở gốc tên miền
-   (host là `@` hoặc để trống, tuỳ nhà cung cấp DNS) `[CẦN KIỂM: cách ghi host tuỳ nhà cung cấp DNS của công ty]`.
+   (host là `@` hoặc để trống, tuỳ nhà cung cấp DNS).
 3. Chờ DNS cập nhật, bấm **Kiểm tra ngay**. Trạng thái chuyển từ **Chờ xác minh** sang **Đã xác minh**. Nếu báo chưa thấy bản
    ghi, thường là DNS chưa kịp cập nhật hoặc giá trị chép thiếu; thử lại sau ít phút.
 4. Giữ bản ghi TXT lại. MDER kiểm lại hằng ngày. Nếu mất bản ghi, MDER báo email cho chủ và quản trị; sau 14 ngày liên tục
@@ -65,8 +69,9 @@ cách này.
 1. Ở bước 2 chọn **Microsoft**, bấm **Lưu kết nối**. Anh chị không tạo ứng dụng trong Entra.
 2. Bấm **Đăng nhập thử** bằng tài khoản công việc Microsoft của anh chị. MDER ghi lại **tenant** của tài khoản này và từ đó
    chỉ nhận tài khoản của tenant đó, với email thuộc tên miền đã xác minh.
-3. Nếu Microsoft hiện màn hình xin quyền và anh chị không có quyền đồng ý, nhờ quản trị toàn cục của tenant đồng ý một lần
-   `[CẦN KIỂM: có thể cần quản trị toàn cục của tenant đồng ý, tuỳ chính sách tenant]`.
+3. Mặc định Microsoft cho người dùng tự đồng ý với các quyền không cần quản trị. Nếu công ty đã tắt việc này, Microsoft đòi quản trị duyệt: nhờ
+   người có vai trò **Cloud Application Administrator** trở lên vào **Entra ID → Enterprise apps → All applications**, chọn ứng dụng MDER,
+   **Permissions → Grant admin consent**.
 
 Cách này dùng ứng dụng đăng nhập của MDER. Nếu công ty muốn dùng ứng dụng đăng ký riêng trong Entra, chọn **OpenID Connect**
 và làm theo phần dưới.
@@ -77,13 +82,14 @@ Dùng cho Okta, Keycloak, Auth0 và các nhà cung cấp theo chuẩn OpenID Con
 
 1. Ở bước 2 chọn **OpenID Connect**. MDER hiện **Redirect URI** (địa chỉ trả về). Sao chép nó.
 2. Trên nhà cung cấp, tạo một ứng dụng **web** dùng OIDC (luồng authorization code) và dán Redirect URI vào danh sách địa chỉ
-   trả về được phép `[CẦN KIỂM: tên mục trên Okta là "Sign-in redirect URIs"; trên nhà cung cấp khác có thể khác]`.
+   trả về được phép.
+   Okta: **Applications → Create App Integration → OIDC**, loại **Web Application**, ô **Sign-in redirect URIs**.
 3. Lấy từ nhà cung cấp ba giá trị: **issuer** (địa chỉ gốc, dạng `https://...`, bắt buộc là HTTPS), **client ID**, **client
-   secret**. Okta: issuer thường là địa chỉ tổ chức Okta của công ty, có thể kèm tên authorization server
-   `[CẦN KIỂM]`.
+   secret**. Okta: issuer là địa chỉ tổ chức Okta, dạng `https://<công ty>.okta.com`. Công ty dùng authorization server riêng (API Access
+   Management) thì issuer là `https://<công ty>.okta.com/oauth2/<mã máy chủ>`, ví dụ `/oauth2/default`.
 4. Dán ba giá trị vào MDER, bấm **Lưu kết nối**. MDER kiểm tra địa chỉ issuer bằng cách đọc cấu hình công khai của nó.
-5. Cho phép các phạm vi (scope) `openid`, `email`, `profile` `[CẦN KIỂM: tên mục gán người dùng và phạm vi trên nhà cung cấp]`,
-   và gán ứng dụng cho những người sẽ đăng nhập MDER.
+5. Cho phép các phạm vi (scope) `openid`, `email`, `profile` nếu nhà cung cấp có mục này,
+   và gán ứng dụng cho những người sẽ đăng nhập MDER. Okta: thẻ **Assignments → Assign**.
 6. Bấm **Đăng nhập thử**.
 
 Client secret được mã hoá khi lưu và **không bao giờ hiện lại**: ô secret luôn trống, trạng thái ghi **Đã lưu**. Muốn giữ
@@ -97,12 +103,13 @@ Dùng khi nhà cung cấp danh tính của công ty chỉ hỗ trợ SAML. MDER 
 bắt đầu từ nhà cung cấp (IdP-initiated) và assertion mã hoá thì chưa.
 
 1. Ở bước 2 chọn **SAML 2.0**.
-2. Trên nhà cung cấp, tạo một ứng dụng SAML 2.0 mới `[CẦN KIỂM: tên mục "tạo ứng dụng SAML" trên nhà cung cấp]`.
+2. Trên nhà cung cấp, tạo một ứng dụng SAML 2.0 mới. Okta: **Applications → Create App Integration → SAML 2.0**. Google Workspace: **Apps → Web and
+   mobile apps → Add App → Add custom SAML app**.
 3. Nhà cung cấp hỏi các giá trị của MDER (Service Provider): **Entity ID**, **ACS URL** (địa chỉ nhận phản hồi, còn gọi
    Assertion Consumer Service) và địa chỉ metadata của MDER. Các giá trị này hiện sẵn trong MDER, mỗi ô có nút sao chép, và
    không đổi khi sửa kết nối.
 4. Từ nhà cung cấp lấy metadata của họ và đưa cho MDER bằng một trong hai cách: dán **địa chỉ metadata** (HTTPS), hoặc dán
-   **XML metadata**.
+   **XML metadata**. Google Workspace cho tải metadata dạng tệp: mở tệp và dán nội dung XML.
 5. Nếu email của người dùng nằm trong một thuộc tính riêng, nhập tên thuộc tính ở ô **Thuộc tính chứa email**. Để trống thì
    MDER dùng NameID dạng email, hoặc các tên thuộc tính quen thuộc (`email`, `mail`).
 6. Bấm **Lưu kết nối**, rồi **Đăng nhập thử**.
@@ -111,7 +118,7 @@ Lưu ý khi cài:
 
 - **Keycloak:** tạo client bằng cách nhập metadata của MDER, và để **Canonicalization method** ở **EXCLUSIVE** (mặc định). Ở **INCLUSIVE**, chữ ký assertion của
   Keycloak không hợp lệ và MDER từ chối.
-- Phản hồi phải được **ký**. MDER lấy khoá chỉ từ chứng chỉ trong metadata, bỏ chứng chỉ đã hết hạn, từ chối chữ ký SHA-1.
+- Phản hồi hoặc assertion phải được **ký**. MDER lấy khoá chỉ từ chứng chỉ trong metadata, bỏ chứng chỉ đã hết hạn, từ chối chữ ký SHA-1.
 - Mục kết nối hiện ngày hết hạn của chứng chỉ; MDER báo email cho chủ và quản trị trước 30 ngày và 7 ngày. Khi nhà cung cấp đổi chứng chỉ, dán lại metadata
   mới.
 
@@ -186,9 +193,8 @@ it, because whoever picks the provider decides who can get into the organization
 SSO only decides **who can sign in**. It does not unlock encrypted data: the account key and shared vaults still need each
 person's passphrase, because MDER's servers do not hold keys. See [Shared vaults](user-guide-shared-vaults.md).
 
-Items marked `[TO CHECK]` are menu or button names on the provider's admin pages (Google, Microsoft, Okta...) that this guide
-has not verified against their current screens. The guide names the value to enter and where it goes; if the menu is named
-differently, look for the item with the same meaning.
+Menu names on the providers' admin pages follow the Google, Microsoft and Okta documentation linked at the top of this page, checked on 29 December
+2026. If a name differs, look for the item with the same meaning.
 
 ### Before you start
 
@@ -207,7 +213,7 @@ The SSO section has three steps; each opens when the previous one is done.
 1. Enter your company email domain, for example `congty.vn`, and choose **Add domain**. Enter the domain people use in their
    email; MDER checks the exact domain, not subdomains. You can add up to 10 domains.
 2. MDER shows a **TXT** record like `mder-verify=...`. Copy it with the copy button and create a TXT record with that value at
-   the root of the domain (host `@` or empty, depending on your DNS provider) `[TO CHECK: host notation depends on the DNS provider]`.
+   the root of the domain (host `@` or empty, depending on your DNS provider).
 3. Wait for DNS to update, then choose **Check now**. The state changes from **Waiting for verification** to **Verified**. If it
    says the record is not found, DNS has usually not caught up or the value was copied incompletely; try again in a few minutes.
 4. Keep the TXT record. MDER re-checks daily. If the record disappears, MDER emails the owner and admins; after 14 days in a
@@ -238,8 +244,9 @@ this way.
 1. In step 2 pick **Microsoft** and choose **Save connection**. You do not create an app in Entra.
 2. Choose **Test sign-in** with your Microsoft work account. MDER records this account's **tenant** and from then on accepts
    only accounts of that tenant, with an email on a verified domain.
-3. If Microsoft shows a consent screen and you cannot consent, ask a global admin of the tenant to consent once
-   `[TO CHECK: tenant policy may require a global admin to consent]`.
+3. By default Microsoft lets people consent to permissions that need no administrator. If your company turned that off, Microsoft asks for an
+   administrator's approval: someone who is at least **Cloud Application Administrator** opens **Entra ID → Enterprise apps → All applications**, picks
+   the MDER app and chooses **Permissions → Grant admin consent**.
 
 This uses MDER's own sign-in application. If your company wants to use an app registered in its own Entra, pick **OpenID
 Connect** and follow the next section.
@@ -250,13 +257,14 @@ For Okta, Keycloak, Auth0 and other OpenID Connect (OIDC) providers.
 
 1. In step 2 pick **OpenID Connect**. MDER shows the **Redirect URI**. Copy it.
 2. At the provider, create a **web** application that uses OIDC (authorization code flow) and paste the Redirect URI into its
-   list of allowed redirect addresses `[TO CHECK: Okta calls this "Sign-in redirect URIs"; other providers may differ]`.
+   list of allowed redirect addresses.
+   In Okta: **Applications → Create App Integration → OIDC**, type **Web Application**, field **Sign-in redirect URIs**.
 3. Take three values from the provider: the **issuer** (base address, `https://...`, HTTPS required), the **client ID** and the
-   **client secret**. For Okta the issuer is usually your Okta organization address, possibly with an authorization server name
-   `[TO CHECK]`.
+   **client secret**. For Okta the issuer is your Okta organization address, `https://<company>.okta.com`. If your company uses
+   its own authorization server (API Access Management), it is `https://<company>.okta.com/oauth2/<server id>`, for example `/oauth2/default`.
 4. Paste them into MDER and choose **Save connection**. MDER checks the issuer by reading its public configuration.
-5. Allow the scopes `openid`, `email` and `profile` `[TO CHECK: where scopes and user assignment live at the provider]`, and
-   assign the app to the people who will sign in to MDER.
+5. Allow the scopes `openid`, `email` and `profile` if the provider has such a setting, and
+   assign the app to the people who will sign in to MDER. In Okta: the **Assignments** tab, **Assign**.
 6. Choose **Test sign-in**.
 
 The client secret is encrypted when saved and **never shown again**: the secret field is always empty and its state reads
@@ -270,12 +278,13 @@ Use this when your identity provider only supports SAML. MDER supports sign-in s
 started from the provider (IdP-initiated) and encrypted assertions are not supported.
 
 1. In step 2 pick **SAML 2.0**.
-2. At the provider, create a new SAML 2.0 application `[TO CHECK: name of the "create SAML app" item at the provider]`.
+2. At the provider, create a new SAML 2.0 application. Okta: **Applications → Create App Integration → SAML 2.0**. Google Workspace: **Apps → Web and
+   mobile apps → Add App → Add custom SAML app**.
 3. The provider asks for MDER's (Service Provider) values: **Entity ID**, **ACS URL** (Assertion Consumer Service, where the
    response is sent) and MDER's metadata address. MDER shows them from the start, with a copy button on each, and they
    do not change when you edit the connection.
 4. Get the provider's metadata and give it to MDER in one of two ways: paste the **metadata address** (HTTPS) or paste the
-   **metadata XML**.
+   **metadata XML**. Google Workspace gives the metadata as a file: open it and paste the XML.
 5. If users' email is in a dedicated attribute, enter its name in **Attribute holding the email**. Left empty, MDER uses an
    email-format NameID or common attribute names (`email`, `mail`).
 6. Choose **Save connection**, then **Test sign-in**.
@@ -284,7 +293,7 @@ Notes:
 
 - **Keycloak:** create the client by importing MDER's metadata, and leave **Canonicalization method** at **EXCLUSIVE** (the default). With **INCLUSIVE**, Keycloak's
   assertion signature is not valid and MDER refuses it.
-- The response must be **signed**. MDER takes the key only from the certificate in the metadata, ignores expired
+- The response or the assertion must be **signed**. MDER takes the key only from the certificate in the metadata, ignores expired
   certificates and rejects SHA-1 signatures.
 - The connection shows the certificate's expiry date; MDER emails the owner and admins 30 and 7 days before it. When the provider rotates the certificate,
   paste the new metadata.
